@@ -1,14 +1,15 @@
 /* One system: full-width bands on alternating grounds, one reading column, one accent */
 :root {
-  --bg: #ffffff; --alt: #f5f5f3; --card: #ffffff; --ink: #191816; --muted: #5f5c56;
-  --line: rgb(25 24 22 / .13); --accent: #0b6b66; --on-accent: #ffffff; --bar: #d5ebe8;
+  /* same colours as the home page (index.html) */
+  --bg: #0b1020; --alt: #0e1529; --card: #111936; --ink: #e6eaf5; --muted: #aab4cf;
+  --line: #2a3558; --accent: #5eead4; --on-accent: #06241f; --bar: #15404a; --amber: #fcd34d;
   --r: 8px; --r-lg: 12px; --nav: 64px;
   --wrap: 880px; --gut: max(24px, (100% - var(--wrap)) / 2);
-  color-scheme: light dark;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #121211; --alt: #191918; --card: #1f1f1d; --ink: #f0efec; --muted: #aba8a1;
-    --line: rgb(240 239 236 / .14); --accent: #63c8bf; --on-accent: #0c1f1d; --bar: #1d4441; }
+/* paper stays light */
+@media print {
+  :root { --bg: #ffffff; --alt: #ffffff; --card: #ffffff; --ink: #0b1020; --muted: #4a5270; --line: #c9cfe0; --accent: #0b6b66; --bar: #d5ebe8; color-scheme: light; }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

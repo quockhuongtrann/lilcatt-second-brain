@@ -1,2 +1,7 @@
 # Copyrighted course material: keep local
 *.pdf
+# Dependencies of the diagram source
+node_modules/
+# Design check output
+.taste-skill/
+shots/

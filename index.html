@@ -1,35 +1,205 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="service">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lilcatt second brain</title>
-<meta name="description" content="Study guides and notes on certifications and other topics.">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body class="home">
+<title>Quoc Khuong Tran: software engineer</title>
+<meta name="description" content="Software engineer working on web platforms and cloud systems, with study notes and a RAG diagram for AWS generative AI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quoc Khuong Tran: software engineer">
+<meta property="og:description" content="Web platforms, cloud systems and study notes on AWS generative AI.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="icon" href="home/avatar.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1020; --panel: #111936; --chip: #1a2447; --line: #2a3558; --line-strong: #3a4770;
+    --ink: #e6eaf5; --soft: #c3cbe0; --muted: #aab4cf; --dim: #9aa6c0;
+    --teal: #5eead4; --teal-hover: #99f6e4; --teal-ink: #06241f; --amber: #fcd34d; --lilac: #c4b5fd;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif; }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { color: var(--teal-hover); }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
 
-<header>
-  <h1>lilcatt second brain</h1>
-  <p class="lead">Study guides and notes on certifications and whatever else is worth remembering.</p>
+  .skip { position: absolute; left: 16px; top: -80px; padding: 12px 16px; background: var(--teal); color: var(--teal-ink); border-radius: 10px; z-index: 1; }
+  .skip:focus { top: 16px; color: var(--teal-ink); }
+
+  .top { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-block: 18px; }
+  .logo, .top nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .logo { font: 15px var(--mono); }
+  .top nav { display: flex; gap: 28px; font-size: 15px; }
+  .top nav a { min-width: 44px; justify-content: center; color: var(--soft); }
+  .top nav a:hover { color: var(--teal-hover); }
+
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 56px 72px; }
+  .hero > * { min-width: 0; }
+  .hero__text { flex: 1 1 480px; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--soft); }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  h1 { margin-top: 24px; font: 700 clamp(38px, 5.4vw, 62px)/1.06 var(--display); letter-spacing: -0.03em; }
+  h1 span { display: block; color: var(--teal); }
+  .lead { margin-top: 24px; max-width: 520px; font-size: 19px; line-height: 1.6; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 1px solid transparent; border-radius: 10px; font-weight: 600; transition: transform .15s, background-color .15s, border-color .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn--primary { background: var(--teal); color: var(--teal-ink); }
+  .btn--primary:hover { background: var(--teal-hover); color: var(--teal-ink); }
+  .btn--secondary { border-color: var(--line-strong); color: var(--ink); font-weight: 500; }
+  .btn--secondary:hover { border-color: var(--teal); color: var(--ink); }
+
+  .code { flex: 1 1 380px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .code__bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); font: 13px var(--mono); color: var(--dim); }
+  .code__bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff7a7a; }
+  .code__bar i:nth-child(2) { background: #fbbf24; }
+  .code__bar i:nth-child(3) { background: var(--teal); margin-right: 10px; }
+  .code pre { margin: 0; padding: 24px 22px; font: 14.5px/1.9 var(--mono); color: var(--soft); white-space: pre-wrap; }
+  .code .k { color: var(--lilac); }
+  .code .s { color: var(--amber); }
+  .code .b { color: var(--teal); }
+
+  .section { padding-block: 24px 64px; scroll-margin-top: 16px; }
+  .eyebrow { font: 14px var(--mono); color: var(--teal); }
+  h2 { margin: 10px 0 28px; font: 700 38px/1.2 var(--display); letter-spacing: -0.02em; }
+  .stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .card h3 { font-size: 17px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--soft); }
+  .chips li { padding: 6px 12px; background: var(--chip); border-radius: 8px; }
+  .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .project { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, #162250, var(--panel)); transition: transform .2s, border-color .2s; }
+  .project:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .project .tag { font: 13px var(--mono); color: var(--amber); }
+  .project h3 { font: 700 26px/1.25 var(--display); }
+  .project p { color: var(--muted); line-height: 1.6; }
+  .project a { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-weight: 500; }
+  .project a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .contact { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; margin-bottom: 64px; padding: 48px; border-radius: 20px; background: var(--teal); color: var(--teal-ink); scroll-margin-top: 16px; }
+  .contact > div { flex: 1 1 380px; }
+  .contact h2 { margin: 0; font-size: 36px; }
+  .contact p { margin-top: 8px; font-size: 17px; }
+  .contact p a { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .contact .btn { background: var(--teal-ink); color: #e6fffa; padding-inline: 28px; }
+  .contact :focus-visible { outline-color: var(--teal-ink); }
+
+  .m-enter:not(.m-enter-done) [data-enter] > * { animation: enter .6s ease-out both; }
+  .m-enter:not(.m-enter-done) [data-enter] > .code { animation-delay: .08s; }
+  @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+
+  @media (max-width: 860px) {
+    .stack, .work { grid-template-columns: minmax(0, 1fr); }
+    .hero__text, .code { flex-basis: 100%; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding-block: 24px 48px; gap: 32px; }
+    .actions .btn, .contact .btn { width: 100%; }
+    .contact { padding: 32px 24px; }
+    .contact h2 { font-size: 30px; }
+    h2 { font-size: 30px; }
+    .code pre { font-size: 13px; padding-inline: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+<!-- Layout and colours follow the owner's "Portfolio page" design. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a class="logo" href="#main">~/lilcatt</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<main>
-
-<h2>Certifications</h2>
-<ul class="topics">
-  <li>
-    <h3>AWS Generative AI Developer – Professional</h3>
-    <p>AIP-C01. A 10-week plan, exam notes, course notes and practice questions.</p>
-    <div class="links">
-      <a href="topics/aws-aip-c01/index.html">Study guide</a>
-      <a href="topics/aws-aip-c01/course.html">Course notes</a>
+<main id="main" class="wrap">
+  <section class="hero" data-enter aria-labelledby="hero-h">
+    <div class="hero__text">
+      <p class="badge"><i aria-hidden="true"></i>Open to new opportunities</p>
+      <h1 id="hero-h">Quoc Khuong Tran <span>Software Engineer</span></h1>
+      <p class="lead">I design and ship reliable web platforms and cloud systems. Clean code, clear docs, calm deployments.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#work">View my work</a>
+        <a class="btn btn--secondary" href="#contact">Contact me</a>
+      </div>
     </div>
-  </li>
-</ul>
+    <div class="code">
+      <div class="code__bar" aria-hidden="true"><i></i><i></i><i></i>profile.ts</div>
+<pre><span class="k">const</span> me = {
+  role: <span class="s">"Software Engineer"</span>,
+  focus: [<span class="s">"Cloud"</span>, <span class="s">"APIs"</span>, <span class="s">"DevOps"</span>],
+  studying: <span class="s">"AWS AIP-C01"</span>,
+  available: <span class="b">true</span>,
+};</pre>
+    </div>
+  </section>
 
-<!-- New group: copy the <h2> and <ul class="topics"> above, for example "Other topics". -->
+  <section class="section" id="stack" aria-labelledby="stack-h">
+    <p class="eyebrow">01 / stack</p>
+    <h2 id="stack-h">Tools I work with</h2>
+    <div class="stack">
+      <div class="card">
+        <h3>Frontend</h3>
+        <ul class="chips"><li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind</li></ul>
+      </div>
+      <div class="card">
+        <h3>Backend and data</h3>
+        <ul class="chips"><li>Node.js</li><li>Python</li><li>PostgreSQL</li><li>Redis</li></ul>
+      </div>
+      <div class="card">
+        <h3>Cloud and DevOps</h3>
+        <ul class="chips"><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li></ul>
+      </div>
+    </div>
+  </section>
 
+  <section class="section" id="work" aria-labelledby="work-h">
+    <p class="eyebrow">02 / work</p>
+    <h2 id="work-h">Selected projects</h2>
+    <div class="work">
+      <article class="project">
+        <p class="tag">Study notes</p>
+        <h3>AIP-C01 study guide</h3>
+        <p>A 10-week plan, notes by domain, seven labs and practice questions for the AWS generative AI exam.</p>
+        <a href="topics/aws-aip-c01/index.html">Open the study guide →</a>
+      </article>
+      <article class="project">
+        <p class="tag">Interactive diagram</p>
+        <h3>RAG pipeline diagram</h3>
+        <p>Follow a document into the vector store, then a question out to its cited answer. Built with React Flow.</p>
+        <a href="topics/aws-aip-c01/rag/index.html">Open the diagram →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div>
+      <h2 id="contact-h">Let's build something solid.</h2>
+      <p><a href="https://github.com/quockhuongtrann">github.com/quockhuongtrann</a></p>
+    </div>
+    <a class="btn" href="https://github.com/quockhuongtrann">Say hello</a>
+  </section>
 </main>
 </body>
 </html>
