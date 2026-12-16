@@ -47,9 +47,7 @@
   .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 56px 72px; }
   .hero > * { min-width: 0; }
   .hero__text { flex: 1 1 480px; }
-  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--soft); }
-  .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
-  h1 { margin-top: 24px; font: 700 clamp(38px, 5.4vw, 62px)/1.06 var(--display); letter-spacing: -0.03em; }
+  h1 { font: 700 clamp(38px, 5.4vw, 62px)/1.06 var(--display); letter-spacing: -0.03em; }
   h1 span { display: block; color: var(--teal); }
   .lead { margin-top: 24px; max-width: 520px; font-size: 19px; line-height: 1.6; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
@@ -136,7 +134,6 @@
 <main id="main" class="wrap">
   <section class="hero" data-enter aria-labelledby="hero-h">
     <div class="hero__text">
-      <p class="badge"><i aria-hidden="true"></i>Open to new opportunities</p>
       <h1 id="hero-h">Quoc Khuong Tran <span>Software Engineer</span></h1>
       <p class="lead">I design and ship reliable web platforms and cloud systems. Clean code, clear docs, calm deployments.</p>
       <div class="actions">
