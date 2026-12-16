@@ -15,7 +15,7 @@ Everything here is published, so keep passwords, keys, personal details and othe
 | Path | Holds |
 | --- | --- |
 | `index.html` | Home: developer portfolio, self-contained (styles inside the file) |
-| `home/avatar.png`, `share.jpg` | Tab icon and link-preview picture of the home page |
+| `home/`, `share.jpg` | Tab icon and link-preview picture of the home page |
 | `topics/aws-aip-c01/` | AIP-C01 study guide (`index.html`) and course notes (`course.html`) |
 | `topics/aws-aip-c01/rag/` | Interactive RAG pipeline diagram (`build/` is generated) |
 | `diagrams/rag/` | Source of that diagram (React Flow) |

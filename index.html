@@ -56,8 +56,6 @@
   .btn:active { transform: translateY(0); }
   .btn--primary { background: var(--teal); color: var(--teal-ink); }
   .btn--primary:hover { background: var(--teal-hover); color: var(--teal-ink); }
-  .btn--secondary { border-color: var(--line-strong); color: var(--ink); font-weight: 500; }
-  .btn--secondary:hover { border-color: var(--teal); color: var(--ink); }
 
   .code { flex: 1 1 380px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
   .code__bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); font: 13px var(--mono); color: var(--dim); }
@@ -70,44 +68,60 @@
   .code .b { color: var(--teal); }
 
   .section { padding-block: 24px 64px; scroll-margin-top: 16px; }
-  .eyebrow { font: 14px var(--mono); color: var(--teal); }
-  h2 { margin: 10px 0 28px; font: 700 38px/1.2 var(--display); letter-spacing: -0.02em; }
-  .stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-  .card h3 { font-size: 17px; font-weight: 600; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--soft); }
-  .chips li { padding: 6px 12px; background: var(--chip); border-radius: 8px; }
-  .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .project { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, #162250, var(--panel)); transition: transform .2s, border-color .2s; }
-  .project:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-  .project .tag { font: 13px var(--mono); color: var(--amber); }
-  .project h3 { font: 700 26px/1.25 var(--display); }
-  .project p { color: var(--muted); line-height: 1.6; }
-  .project a { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-weight: 500; }
-  .project a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  h2 { margin: 0 0 28px; font: 700 38px/1.2 var(--display); letter-spacing: -0.02em; }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 8px 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .row h3 { font-size: 17px; font-weight: 600; }
+  .tools { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; color: var(--soft); }
+  .tools li:not(:last-child)::after { content: "·"; margin: 0 12px; color: var(--teal); }
+  .note { grid-template-columns: 48px 260px minmax(0, 1fr) 24px; min-height: 88px; color: var(--ink); transition: background-color .2s; }
+  .note:hover { background: var(--panel); color: var(--ink); }
+  .note__num { font: 14px var(--mono); color: var(--amber); }
+  .note p { color: var(--muted); }
+  .note__go { justify-self: end; color: var(--teal); transition: transform .2s; }
+  .note:hover .note__go { transform: translateX(4px); }
 
-  .contact { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; margin-bottom: 64px; padding: 48px; border-radius: 20px; background: var(--teal); color: var(--teal-ink); scroll-margin-top: 16px; }
-  .contact > div { flex: 1 1 380px; }
-  .contact h2 { margin: 0; font-size: 36px; }
-  .contact p { margin-top: 8px; font-size: 17px; }
-  .contact p a { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
-  .contact .btn { background: var(--teal-ink); color: #e6fffa; padding-inline: 28px; }
-  .contact :focus-visible { outline-color: var(--teal-ink); }
+  /* the cat runs in the space above the name, trailing digits; click it to rest */
+  .hero__text { position: relative; }
+  .lane { position: absolute; left: 0; bottom: calc(100% + 6px); width: 100%; max-width: 520px; height: 74px; overflow: hidden; pointer-events: none; }
+  .cat { position: absolute; left: 0; bottom: 2px; width: calc(100% - 92px); animation: run 9s infinite; }
+  .cat__turn { position: relative; width: 92px; height: 70px; animation: turn 9s step-end infinite; }
+  .cat button { position: relative; z-index: 1; display: block; width: 92px; height: 70px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+  /* neon outline cat; legs, tail and body move on their own */
+  .cat__art { display: block; width: 92px; height: 70px; overflow: visible; filter: drop-shadow(0 0 3px var(--teal)); }
+  .leg { animation: swing .45s ease-in-out infinite alternate; }
+  .leg.b { animation-delay: -.45s; }
+  .tail { animation: wag .45s ease-in-out infinite alternate; }
+  .bob { animation: bob .225s ease-in-out infinite alternate; }
+  /* digits kicked up behind the cat: they drift off, shrink and fade */
+  .trail { position: absolute; left: 82px; top: 6px; }
+  .trail i { position: absolute; left: 0; font: 700 10px/1 var(--mono); font-style: normal; color: var(--teal); opacity: 0; animation: puff .96s ease-out infinite; }
+  .trail i:nth-child(3n) { color: var(--amber); }
+  .trail i:nth-child(4n) { color: var(--ink); }
+  .is-resting .cat, .is-resting .cat * { animation-play-state: paused; }
+  /* starts on the right, runs left, turns round, runs back */
+  @keyframes run { 0% { transform: translateX(100%); animation-timing-function: cubic-bezier(.3, 0, .7, 1); } 50% { transform: translateX(0); animation-timing-function: cubic-bezier(.3, 0, .7, 1); } 100% { transform: translateX(100%); } }
+  @keyframes turn { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+  @keyframes puff { 0% { opacity: 0; transform: translate(0, 0) scale(1.2); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(96px, var(--dy)) scale(.6); } }
+  @keyframes swing { from { transform: rotate(30deg); } to { transform: rotate(-30deg); } }
+  @keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+  @keyframes bob { to { transform: translateY(-3px); } }
 
   .m-enter:not(.m-enter-done) [data-enter] > * { animation: enter .6s ease-out both; }
   .m-enter:not(.m-enter-done) [data-enter] > .code { animation-delay: .08s; }
   @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 
   @media (max-width: 860px) {
-    .stack, .work { grid-template-columns: minmax(0, 1fr); }
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .note { grid-template-columns: 40px minmax(0, 1fr) 24px; }
+    .note p { grid-column: 2; grid-row: 2; }
+    .note__go { grid-column: 3; grid-row: 1; }
     .hero__text, .code { flex-basis: 100%; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 20px; }
-    .hero { padding-block: 24px 48px; gap: 32px; }
-    .actions .btn, .contact .btn { width: 100%; }
-    .contact { padding: 32px 24px; }
-    .contact h2 { font-size: 30px; }
+    .hero { padding-block: 60px 48px; gap: 32px; }
+    .actions .btn { width: 100%; }
     h2 { font-size: 30px; }
     .code pre { font-size: 13px; padding-inline: 18px; }
   }
@@ -125,20 +139,31 @@
 <header class="wrap top">
   <a class="logo" href="#main">~/lilcatt</a>
   <nav aria-label="Main">
-    <a href="#work">Work</a>
+    <a href="#knowledge">Knowledge</a>
     <a href="#stack">Stack</a>
-    <a href="#contact">Contact</a>
+    <a href="https://github.com/quockhuongtrann">GitHub</a>
   </nav>
 </header>
 
 <main id="main" class="wrap">
   <section class="hero" data-enter aria-labelledby="hero-h">
     <div class="hero__text">
+      <div class="lane">
+        <div class="cat">
+          <div class="cat__turn">
+            <div class="trail" aria-hidden="true"><i style="top:40px;--dy:-22px;font-size:11px;animation-delay:-0s">1</i><i style="top:30px;--dy:14px;font-size:9px;animation-delay:-0.08s">0</i><i style="top:46px;--dy:-6px;font-size:10px;animation-delay:-0.16s">1</i><i style="top:24px;--dy:-12px;font-size:8px;animation-delay:-0.24s">0</i><i style="top:36px;--dy:16px;font-size:12px;animation-delay:-0.32s">0</i><i style="top:50px;--dy:-18px;font-size:9px;animation-delay:-0.4s">0</i><i style="top:28px;--dy:6px;font-size:10px;animation-delay:-0.48s">1</i><i style="top:42px;--dy:-26px;font-size:8px;animation-delay:-0.56s">0</i><i style="top:34px;--dy:-2px;font-size:11px;animation-delay:-0.64s">1</i><i style="top:48px;--dy:8px;font-size:9px;animation-delay:-0.72s">0</i><i style="top:22px;--dy:18px;font-size:9px;animation-delay:-0.8s">0</i><i style="top:38px;--dy:-14px;font-size:10px;animation-delay:-0.88s">0</i></div>
+            <button type="button" aria-label="Pause the cat"><svg class="cat__art" aria-hidden="true" viewBox="0 0 100 76" fill="#0b1020" stroke="#5eead4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+             <g class="tail" style="transform-origin:80px 46px"><path d="M80 46c12-2 14-12 11-22" fill="none"/></g><g class="leg b" style="transform-origin:46px 54px"><path d="M42 52v12q-6 0-6 4t5 4h8q3 0 3-4V52"/></g><g class="leg a" style="transform-origin:76px 54px"><path d="M72 52v12q-6 0-6 4t5 4h8q3 0 3-4V52"/></g>
+             <g class="bob"><ellipse cx="62" cy="47" rx="24" ry="17"/></g><g class="leg a" style="transform-origin:36px 54px"><path d="M32 52v12q-6 0-6 4t5 4h8q3 0 3-4V52"/></g><g class="leg b" style="transform-origin:66px 54px"><path d="M62 52v12q-6 0-6 4t5 4h8q3 0 3-4V52"/></g>
+             <g class="bob"><path d="M11 24L13 3l19 11h8L58 3l2 22c5 5 7 11 6 17c-4 10-18 15-31 15S11 51 7 41c-1-7 0-12 4-17z"/>
+             <path d="M11 29h49l-2 8q-1 3-5 3h-10q-4 0-6-6h-3q-2 6-6 6H18q-4 0-5-3z" stroke="#fcd34d"/><path d="M28 48q8 3 15-3M16 21l13 4M54 21l-13 4" fill="none"/></g></svg></button>
+          </div>
+        </div>
+      </div>
       <h1 id="hero-h">Quoc Khuong Tran <span>Software Engineer</span></h1>
       <p class="lead">I design and ship reliable web platforms and cloud systems. Clean code, clear docs, calm deployments.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#work">View my work</a>
-        <a class="btn btn--secondary" href="#contact">Contact me</a>
+        <a class="btn btn--primary" href="#knowledge">View my notes</a>
       </div>
     </div>
     <div class="code">
@@ -153,50 +178,54 @@
   </section>
 
   <section class="section" id="stack" aria-labelledby="stack-h">
-    <p class="eyebrow">01 / stack</p>
-    <h2 id="stack-h">Tools I work with</h2>
-    <div class="stack">
-      <div class="card">
+    <h2 id="stack-h">01 / Tools I work with</h2>
+    <div class="rows">
+      <div class="row">
         <h3>Frontend</h3>
-        <ul class="chips"><li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind</li></ul>
+        <ul class="tools"><li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind</li></ul>
       </div>
-      <div class="card">
+      <div class="row">
         <h3>Backend and data</h3>
-        <ul class="chips"><li>Node.js</li><li>Python</li><li>PostgreSQL</li><li>Redis</li></ul>
+        <ul class="tools"><li>Node.js</li><li>Python</li><li>PostgreSQL</li><li>Redis</li></ul>
       </div>
-      <div class="card">
+      <div class="row">
         <h3>Cloud and DevOps</h3>
-        <ul class="chips"><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li></ul>
+        <ul class="tools"><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-h">
-    <p class="eyebrow">02 / work</p>
-    <h2 id="work-h">Selected projects</h2>
-    <div class="work">
-      <article class="project">
-        <p class="tag">Study notes</p>
+  <section class="section" id="knowledge" aria-labelledby="knowledge-h">
+    <h2 id="knowledge-h">02 / My knowledge</h2>
+    <ol class="rows">
+      <li><a class="row note" href="topics/aws-aip-c01/index.html">
+        <span class="note__num" aria-hidden="true">01</span>
         <h3>AIP-C01 study guide</h3>
-        <p>A 10-week plan, notes by domain, seven labs and practice questions for the AWS generative AI exam.</p>
-        <a href="topics/aws-aip-c01/index.html">Open the study guide →</a>
-      </article>
-      <article class="project">
-        <p class="tag">Interactive diagram</p>
+        <p>10-week plan, notes by domain, seven labs and practice questions</p>
+        <span class="note__go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="row note" href="topics/aws-aip-c01/course.html">
+        <span class="note__num" aria-hidden="true">02</span>
+        <h3>Course notes</h3>
+        <p>Eight parts, from foundation models to exam day</p>
+        <span class="note__go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="row note" href="topics/aws-aip-c01/rag/index.html">
+        <span class="note__num" aria-hidden="true">03</span>
         <h3>RAG pipeline diagram</h3>
-        <p>Follow a document into the vector store, then a question out to its cited answer. Built with React Flow.</p>
-        <a href="topics/aws-aip-c01/rag/index.html">Open the diagram →</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div>
-      <h2 id="contact-h">Let's build something solid.</h2>
-      <p><a href="https://github.com/quockhuongtrann">github.com/quockhuongtrann</a></p>
-    </div>
-    <a class="btn" href="https://github.com/quockhuongtrann">Say hello</a>
+        <p>Follow a document and a question to a cited answer</p>
+        <span class="note__go" aria-hidden="true">→</span>
+      </a></li>
+    </ol>
   </section>
 </main>
+
+<script>
+  const catButton = document.querySelector('.cat button');
+  catButton.addEventListener('click', () => {
+    const resting = document.body.classList.toggle('is-resting');
+    catButton.setAttribute('aria-label', resting ? 'Let the cat run' : 'Pause the cat');
+  });
+</script>
 </body>
 </html>
