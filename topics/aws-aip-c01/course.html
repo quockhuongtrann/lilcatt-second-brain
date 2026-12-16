@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIP-C01 course notes</title>
+<meta name="description" content="AIP-C01 course notes in eight parts that follow the study plan.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="docs">
+
+<header>
+  <p class="crumb"><a href="../../index.html">← All topics</a></p>
+  <p class="kicker">AWS Certified Generative AI Developer – Professional</p>
+  <h1>Course notes</h1>
+  <p class="lead">Eight parts, one for each study week from 1 to 8.</p>
+  <p class="note">Short notes in our own words. Page numbers point to the slide PDF of the Udemy course “Ultimate AWS Certified Generative AI Developer – Professional”, which you need to get from the course itself.</p>
+</header>
+
+<nav aria-label="Course parts">
+  <a href="index.html">← Guide</a>
+  <a href="#part1"><small>Week 1</small>1. Bedrock and models</a>
+  <a href="#part2"><small>Week 2</small>2. Data and vector stores</a>
+  <a href="#part3"><small>Week 3</small>3. RAG and prompts</a>
+  <a href="#part4"><small>Week 4</small>4. Agents</a>
+  <a href="#part5"><small>Week 5</small>5. Deployment and integration</a>
+  <a href="#part6"><small>Week 6</small>6. Safety and security</a>
+  <a href="#part7"><small>Week 7</small>7. Optimization and testing</a>
+  <a href="#part8"><small>Weeks 8–9</small>8. Review and exam day</a>
+</nav>
+
+<main>
+
+<section id="part1">
+<h2>Part 1 · Bedrock and foundation models</h2>
+<p>Week 1, 28 Dec – 3 Jan. Slides pages 16–28.</p>
+
+<h3>Bedrock endpoints</h3>
+<div class="scroll"><table>
+<thead><tr><th>Endpoint</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>bedrock</td><td>Manage, train and deploy models</td></tr>
+<tr><td>bedrock-runtime</td><td>Inference: Converse, ConverseStream, InvokeModel, InvokeModelWithResponseStream</td></tr>
+<tr><td>bedrock-agent</td><td>Build and manage agents and knowledge bases</td></tr>
+<tr><td>bedrock-agent-runtime</td><td>InvokeAgent, Retrieve, RetrieveAndGenerate</td></tr>
+</tbody></table></div>
+<p></p>
+<ul>
+<li><b>Converse</b> gives one message format for all models that support messages. It also carries the system prompt, inference settings, tools and guardrail settings.</li>
+<li><b>InvokeModel</b> takes each model’s own request format.</li>
+<li>Bedrock is serverless. It serves provider models, your fine-tuned models and imported models.</li>
+</ul>
+
+<h3>Changing a model</h3>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>What it does</th><th>Data</th></tr></thead>
+<tbody>
+<tr><td>Fine-tuning</td><td>Teaches a style or task, so prompts can be shorter</td><td>Labelled prompt and completion pairs in S3</td></tr>
+<tr><td>Continued pre-training</td><td>Makes the model familiar with your domain text</td><td>Unlabelled text</td></tr>
+<tr><td>LoRA</td><td>Trains small low-rank matrices; the base model stays unchanged</td><td>Cheaper to train and store</td></tr>
+</tbody></table></div>
+<p></p>
+<ul>
+<li>Protect sensitive training data with a VPC and PrivateLink.</li>
+<li>For knowledge that changes often, prefer RAG to fine-tuning.</li>
+<li>Pick the smallest model that meets the need. RAG and tools often supply the “smarts”.</li>
+</ul>
+</section>
+
+<section id="part2">
+<h2>Part 2 · Data pipelines and vector stores</h2>
+<p>Week 2, 4–10 Jan. Slides pages 75–188.</p>
+
+<h3>Preparing data</h3>
+<div class="scroll"><table>
+<thead><tr><th>Service</th><th>Use it to</th></tr></thead>
+<tbody>
+<tr><td>Bedrock Data Automation</td><td>Extract structured output from documents, images, audio and video; <b>Blueprints</b> name the fields you want</td></tr>
+<tr><td>Textract</td><td>Read text, forms and tables from scans</td></tr>
+<tr><td>Transcribe</td><td>Speech to text; PII redaction; custom vocabulary (words) and custom language model (context)</td></tr>
+<tr><td>Comprehend</td><td>Entities, classification, PII detection</td></tr>
+<tr><td>Glue</td><td>ETL, crawlers, Data Catalog; Data Quality rules written in DQDL</td></tr>
+<tr><td>SageMaker Data Wrangler</td><td>Visual data preparation: transform, balance, fill gaps</td></tr>
+</tbody></table></div>
+<p></p>
+<p>Keep document structure (for example, convert to HTML or Markdown) and add divider strings so chunks break in sensible places.</p>
+
+<h3>Choosing a vector store</h3>
+<div class="scroll"><table>
+<thead><tr><th>Clue in the question</th><th>Think of</th></tr></thead>
+<tbody>
+<tr><td>Full search features, fine tuning control</td><td>OpenSearch Service (managed)</td></tr>
+<tr><td>Unpredictable traffic, least operations</td><td>OpenSearch Serverless (does not scale to zero, so delete idle ones)</td></tr>
+<tr><td>Already on PostgreSQL, joins and transactions</td><td>Aurora PostgreSQL with pgvector</td></tr>
+<tr><td>Huge corpus, rarely queried, lowest cost</td><td>S3 Vectors (higher latency)</td></tr>
+<tr><td>Relationships, fraud rings, graphs</td><td>Neptune Analytics</td></tr>
+<tr><td>SharePoint or Confluence with document permissions</td><td>Kendra</td></tr>
+<tr><td>Data already in DynamoDB</td><td>DynamoDB vector indexes, or zero-ETL to OpenSearch</td></tr>
+</tbody></table></div>
+
+<h3>OpenSearch tuning</h3>
+<ul>
+<li><b>HNSW:</b> fast and accurate, uses much memory. <b>IVF:</b> trades recall for speed and memory on very large sets.</li>
+<li>Higher M or ef_search raises recall, at the price of memory or speed.</li>
+<li>Binary vectors (32x smaller) and FP16 cut storage.</li>
+<li>Shards of about 30–50 GB for vector search, 10–30 GB for hybrid.</li>
+<li>A small top-level index can route queries to detailed domain indexes.</li>
+<li>The Neural plugin lets OpenSearch call a Bedrock model to embed text.</li>
+</ul>
+</section>
+
+<section id="part3">
+<h2>Part 3 · RAG and prompts</h2>
+<p>Week 3, 11–17 Jan. Slides pages 29–53, 58–74 and 189–192.</p>
+
+<h3>RAG in one line</h3>
+<p>Find the relevant passages, add them to the prompt, then generate. Bedrock Knowledge Bases manage this from S3, web crawlers, Confluence, SharePoint or Salesforce.</p>
+
+<h3>Chunking</h3>
+<div class="scroll"><table>
+<thead><tr><th>Strategy</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td>Fixed size</td><td>You set tokens per chunk and overlap</td></tr>
+<tr><td>Default</td><td>About 300 tokens, keeping whole sentences</td></tr>
+<tr><td>None</td><td>One document is one chunk; pre-split it yourself</td></tr>
+<tr><td>Hierarchical</td><td>Search small child chunks, return the larger parent</td></tr>
+<tr><td>Semantic</td><td>A model splits where meaning changes; costs extra</td></tr>
+</tbody></table></div>
+
+<h3>Better retrieval</h3>
+<ul>
+<li>Fewer embedding dimensions cost less but may retrieve worse.</li>
+<li>Add metadata (topic, date, access) and filter on it.</li>
+<li>Hybrid search mixes keywords and meaning; a reranker then reorders the results.</li>
+<li>Rewrite the query, or split a multi-part question.</li>
+<li>Keep the index fresh: S3 event or EventBridge schedule, Lambda, StartIngestionJob.</li>
+<li>Multimodal embedding models put text and images into one vector space.</li>
+</ul>
+
+<h3>Prompts</h3>
+<ul>
+<li>A prompt has instructions, context, input data and an output format.</li>
+<li><b>Zero-shot:</b> no examples. <b>Few-shot:</b> with examples. <b>Chain of thought:</b> reason step by step.</li>
+<li><b>Prompt Management:</b> versions, variants and {{variables}}.</li>
+<li><b>Flows:</b> chain prompts, models and conditions.</li>
+<li>For JSON output, give the schema and an example, or use tool use in Converse.</li>
+<li>Know the <a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html">Well-Architected Generative AI Lens</a>.</li>
+</ul>
+</section>
+
+<section id="part4">
+<h2>Part 4 · Agents</h2>
+<p>Week 4, 18–24 Jan. Slides pages 221–259.</p>
+
+<h3>What an agent has</h3>
+<p>A model, tools, memory and a plan for splitting a request. Tool names and descriptions matter: the model reads them to choose a tool and fill its parameters. OpenAPI schemas define tools precisely.</p>
+
+<h3>Workflow patterns</h3>
+<div class="scroll"><table>
+<thead><tr><th>Pattern</th><th>Use when</th></tr></thead>
+<tbody>
+<tr><td>Prompt chaining</td><td>The steps are known and run in order, with gates between them</td></tr>
+<tr><td>Routing</td><td>One classification picks one specialist or model</td></tr>
+<tr><td>Parallelization</td><td>Independent subtasks, or several answers that vote</td></tr>
+<tr><td>Orchestrator and workers</td><td>The subtasks are not known in advance</td></tr>
+<tr><td>Evaluator and optimizer</td><td>One model critiques another until the result is good enough</td></tr>
+</tbody></table></div>
+
+<h3>Frameworks and services</h3>
+<ul>
+<li><b>Strands Agents:</b> AWS open-source SDK; tools are Python functions.</li>
+<li><b>Agent Squad:</b> classifies intent and routes to the right agent.</li>
+<li><b>MCP:</b> standard interface between agents and tools (JSON-RPC over stdio or HTTP). Lambda for light stateless servers, ECS or Fargate for complex ones.</li>
+<li><b>Bedrock Agents Classic:</b> action groups, knowledge bases, aliases. AgentCore replaces it for new work.</li>
+</ul>
+
+<h3>AgentCore</h3>
+<div class="scroll"><table>
+<thead><tr><th>Part</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>Runtime</td><td>Serverless hosting for agents from any framework</td></tr>
+<tr><td>Memory</td><td>Short term (sessions, events) and long term (memory records, strategies)</td></tr>
+<tr><td>Gateway</td><td>Turns APIs and Lambda functions into MCP tools</td></tr>
+<tr><td>Identity</td><td>Agent identities and credentials, OAuth</td></tr>
+<tr><td>Policy</td><td>Cedar rules on tool calls; deny by default; log-only or enforce</td></tr>
+<tr><td>Built-in tools</td><td>Browser and Code Interpreter</td></tr>
+<tr><td>Evaluations, Observability</td><td>Score agent quality and trace it in CloudWatch</td></tr>
+</tbody></table></div>
+<p></p>
+<p><b>Human in the loop:</b> send low-confidence or risky cases to a person, and store user ratings (API Gateway, Lambda, DynamoDB).</p>
+</section>
+
+<section id="part5">
+<h2>Part 5 · Deployment and integration</h2>
+<p>Week 5, 25–31 Jan. Slides pages 260–283 and 302–417.</p>
+
+<h3>Ways to run a model</h3>
+<div class="scroll"><table>
+<thead><tr><th>Option</th><th>Fits</th></tr></thead>
+<tbody>
+<tr><td>Bedrock on demand</td><td>Variable traffic, pay per token</td></tr>
+<tr><td>Provisioned throughput</td><td>Steady high volume and custom models; call it by its ARN</td></tr>
+<tr><td>Batch inference</td><td>Bulk work from S3 that can wait</td></tr>
+<tr><td>SageMaker AI endpoint</td><td>Your own model or container, control over instances</td></tr>
+</tbody></table></div>
+
+<h3>Staying up</h3>
+<ul>
+<li>Exponential backoff with jitter; start near 100 ms, 3–5 attempts.</li>
+<li>Reuse connections with a connection pool.</li>
+<li>Circuit breaker with Step Functions, then a fallback model.</li>
+<li>Cross-Region inference profiles: <b>geographic</b> keeps data residency, <b>global</b> gives more throughput and costs about 10% less. Not for provisioned throughput. Check service control policies.</li>
+</ul>
+
+<h3>Connecting it</h3>
+<div class="scroll"><table>
+<thead><tr><th>Need</th><th>Think of</th></tr></thead>
+<tbody>
+<tr><td>Public API, throttling, keys</td><td>API Gateway and Lambda</td></tr>
+<tr><td>Change model or settings without deploying code</td><td>AppConfig</td></tr>
+<tr><td>Multi-step workflow, retries, human approval</td><td>Step Functions</td></tr>
+<tr><td>Decouple slow or bursty work</td><td>SQS, SNS, EventBridge</td></tr>
+<tr><td>Build, test and release safely</td><td>CodePipeline, CodeBuild, CodeDeploy, CDK</td></tr>
+<tr><td>Web or mobile front end</td><td>Amplify, AppSync (GraphQL)</td></tr>
+<tr><td>Data from SaaS apps</td><td>AppFlow</td></tr>
+<tr><td>Run on premises, or close to 5G users</td><td>Outposts, Wavelength</td></tr>
+<tr><td>Model versions and approval</td><td>SageMaker Model Registry</td></tr>
+<tr><td>Assistant for employees, with their own permissions</td><td>Amazon Q Business with IAM Identity Center</td></tr>
+<tr><td>Code help in the IDE</td><td>Amazon Q Developer</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="part6">
+<h2>Part 6 · Safety, security and governance</h2>
+<p>Week 6, 1–7 Feb. Slides pages 54–57, 69–70, 432–433 and 462–522.</p>
+
+<h3>Guardrails</h3>
+<ul>
+<li>Filters inputs and outputs: harmful content, denied topics, words, PII (block or mask).</li>
+<li><b>Contextual grounding check:</b> is the answer supported by the source and relevant to the question?</li>
+<li><b>Automated Reasoning checks:</b> test answers against rules taken from a policy document.</li>
+<li>For extra control, filter with Comprehend or regular expressions before and after the model, and at ingestion.</li>
+</ul>
+
+<h3>Attacks</h3>
+<p>Prompt injection tries to override your instructions. Prompt leaking tries to reveal the system prompt. Defend in layers: guardrails, input validation, least privilege and tests.</p>
+
+<h3>Protecting data</h3>
+<div class="scroll"><table>
+<thead><tr><th>Need</th><th>Think of</th></tr></thead>
+<tbody>
+<tr><td>Permissions</td><td>IAM roles with least privilege</td></tr>
+<tr><td>Keys and secrets</td><td>KMS, Secrets Manager</td></tr>
+<tr><td>Find sensitive data in S3</td><td>Macie</td></tr>
+<tr><td>Private network path</td><td>VPC endpoints (PrivateLink)</td></tr>
+<tr><td>Table and column permissions</td><td>Lake Formation</td></tr>
+<tr><td>Sign-in for app users, or staff</td><td>Cognito, or IAM Identity Center</td></tr>
+<tr><td>Block web attacks</td><td>WAF</td></tr>
+</tbody></table></div>
+
+<h3>Responsible AI</h3>
+<p>Fairness, explainability, privacy and security, safety, controllability, veracity and robustness, governance, transparency. Tools: SageMaker Clarify (bias), Model Monitor (drift), Augmented AI (human review), model cards.</p>
+</section>
+
+<section id="part7">
+<h2>Part 7 · Optimization, testing and monitoring</h2>
+<p>Week 7, 8–14 Feb. Slides pages 284–305 and 418–461.</p>
+
+<h3>Cost and speed</h3>
+<div class="scroll"><table>
+<thead><tr><th>Technique</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Count tokens first</td><td>CountTokens API, free</td></tr>
+<tr><td>Trim input and output</td><td>Fewer chunks, summarised history, maxTokens</td></tr>
+<tr><td>Route by difficulty</td><td>Intelligent Prompt Routing, Flows or your own router</td></tr>
+<tr><td>Prompt caching</td><td>Put the fixed part first; reads are cheaper, writes may cost more</td></tr>
+<tr><td>Semantic caching</td><td>Return a stored answer for a similar question; tune the threshold</td></tr>
+<tr><td>Edge caching</td><td>CloudFront on a hash of the request</td></tr>
+<tr><td>Lower perceived latency</td><td>Streaming, latency-optimized inference, parallel calls</td></tr>
+</tbody></table></div>
+<p></p>
+<p><b>Temperature</b> sets randomness. <b>Top-p</b> limits choices by probability, <b>top-k</b> by count.</p>
+
+<h3>Evaluation</h3>
+<div class="scroll"><table>
+<thead><tr><th>Metric or method</th><th>Measures</th></tr></thead>
+<tbody>
+<tr><td>ROUGE</td><td>Word overlap, recall oriented; summaries</td></tr>
+<tr><td>BLEU</td><td>Word overlap, precision oriented; translation</td></tr>
+<tr><td>BERTScore</td><td>Similarity of meaning</td></tr>
+<tr><td>LLM as a judge</td><td>Another model scores the answers</td></tr>
+<tr><td>Human review</td><td>Experience, creativity, hard cases</td></tr>
+<tr><td>RAG evaluation</td><td>Retrieval only, or retrieval and generation; prompts in JSON Lines in S3</td></tr>
+</tbody></table></div>
+
+<h3>Monitoring</h3>
+<ul>
+<li><b>CloudWatch:</b> token counts, latency, time to first token, throttles, alarms.</li>
+<li><b>Model invocation logging:</b> full prompts and responses.</li>
+<li><b>CloudTrail:</b> who called which API.</li>
+<li><b>X-Ray:</b> trace a request across services.</li>
+<li><b>Agent traces:</b> preprocessing, orchestration, postprocessing, guardrail, failure.</li>
+<li><b>Synthetics canaries:</b> simulated users before and after a release.</li>
+</ul>
+</section>
+
+<section id="part8">
+<h2>Part 8 · Review and exam day</h2>
+<p>Weeks 8 and 9, 15–25 Feb. Slides pages 523–682.</p>
+
+<h3>Two reference designs</h3>
+<ul>
+<li><b>Internal assistant:</b> API Gateway, Lambda, Bedrock; Kendra for SharePoint and document permissions; Cognito for sign-in.</li>
+<li><b>Public chatbot:</b> WAF, CloudFront, API Gateway, Lambda, Bedrock with guardrails, OpenSearch Serverless; ingestion by S3, EventBridge and Lambda.</li>
+</ul>
+
+<h3>Other services to recognise</h3>
+<p>Athena, EMR, QuickSight, Kinesis, MSK, EC2, ECS, EKS, Lex, Connect, DocumentDB, ElastiCache, MemoryDB, Rekognition, CodeArtifact, Cost Explorer, Cost Anomaly Detection, Systems Manager, Grafana, DataSync, Transfer Family, CloudFront, Global Accelerator, Route 53, EBS, EFS.</p>
+
+<h3>In the exam</h3>
+<ul>
+<li>About 2.4 minutes per question. Flag slow ones and come back.</li>
+<li>Find what the question optimizes for, then eliminate options.</li>
+<li>Answer everything.</li>
+<li>Multiple response needs every correct option.</li>
+<li>Question types: the <a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html">official exam guide</a> lists multiple choice and multiple response only (checked 17 December 2026). Some course material also mentions ordering and matching.</li>
+</ul>
+</section>
+
+</main>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

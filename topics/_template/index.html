@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Topic name</title>
+<meta name="description" content="One sentence about this topic.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="docs">
+
+<header>
+  <p class="crumb"><a href="../../index.html">← All topics</a></p>
+  <p class="kicker">Group, for example Certification</p>
+  <h1>Topic name</h1>
+  <p class="lead">What these notes are about.</p>
+</header>
+
+<!-- One link per section. The href must match the section id. -->
+<nav aria-label="Sections">
+  <a href="#notes">Notes<small>Key ideas</small></a>
+  <a href="#checklist">Checklist<small>Things to do</small></a>
+</nav>
+
+<main>
+
+<section id="notes">
+<h2>Notes</h2>
+<p>Write here.</p>
+
+<h3>A table</h3>
+<div class="scroll"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+  <tr><td>Example</td><td>What it means</td></tr>
+</tbody>
+</table></div>
+
+<h3>A hidden answer</h3>
+<details><summary>Question?</summary><p>Answer.</p></details>
+</section>
+
+<section id="checklist">
+<h2>Checklist</h2>
+<p class="progress"><progress id="progress" max="1" value="0"></progress> <span id="progress-text"></span></p>
+<!-- Give every checkbox its own id; ticks are saved by id. -->
+<ul class="check">
+  <li><label><input type="checkbox" id="task-1"> First thing</label></li>
+  <li><label><input type="checkbox" id="task-2"> Second thing</label></li>
+</ul>
+</section>
+
+</main>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
